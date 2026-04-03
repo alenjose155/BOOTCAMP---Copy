@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.env
+.DS_Store
+Thumbs.db
+
+# App data
+/data/chroma/
+/data/uploads/
