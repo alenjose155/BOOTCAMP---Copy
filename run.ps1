@@ -1,16 +1,17 @@
 param(
-    [string]$Python = "python"
+    [string]$Python = "py",
+    [string]$PythonVersion = "-3.10"
 )
 
 $ErrorActionPreference = "Stop"
 
 if (-not (Test-Path ".\.venv")) {
-    & $Python -m venv .venv
+    & $Python $PythonVersion -m venv .venv
 }
 
 & .\.venv\Scripts\Activate.ps1
-& $Python -m pip install --upgrade pip
-& $Python -m pip install -r requirements.txt
+& .\.venv\Scripts\python.exe -m pip install --upgrade pip
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
 if (-not (Get-Command "ollama" -ErrorAction SilentlyContinue)) {
     Write-Host "=> Ollama not found."
